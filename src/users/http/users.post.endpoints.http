@@ -1,0 +1,32 @@
+POST http://localhost:3000/users
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjksImVtYWlsIjoic2ltb25AZG9lLmNvbSIsImlhdCI6MTc2MDU4ODA2NiwiZXhwIjoxNzYwNjc0NDY2LCJhdWQiOiJsb2NhbGhvc3Q6MzAwMCIsImlzcyI6IjVhMWI3ZTNjOWY4NGQyYTZlMTBmMGIzN2M2YTllNDdkMWM4ZjNiMmE1ZDllNmM0ZjBhN2I4ZDNjNWUyZjlhMWIifQ.rkh1CDW3fqx9z-8Xzpm8A_rrZZAGsNa4gNnlX7cjdqo
+
+{
+  "firstName": "Gop",
+  "lastName": "Doe",
+  "email": "gop126@doe.com",
+  "password": "Password123#"
+}
+
+POST http://localhost:3000/users/create-many
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjksImVtYWlsIjoic2ltb25AZG9lLmNvbSIsImlhdCI6MTc1OTk3Njc1MiwiZXhwIjoxNzU5OTgwMzUyLCJhdWQiOiJsb2NhbGhvc3Q6MzAwMCIsImlzcyI6IjVhMWI3ZTNjOWY4NGQyYTZlMTBmMGIzN2M2YTllNDdkMWM4ZjNiMmE1ZDllNmM0ZjBhN2I4ZDNjNWUyZjlhMWIifQ.Dl8Zxt0aw67NXdqVFeYY73wuIvcvpAop8ml0SJLNUsY
+
+{
+"users": [
+    {
+      "firstName": "Dom",
+      "lastName": "Doe",
+      "email": "dom@doe.com",
+      "password": "Password123#"
+    },
+    {
+      "firstName": "Sam",
+      "lastName": "Doe",
+      "email": "sam@doe.com",
+      "password": "Password123#"
+    }
+  ]
+}
+

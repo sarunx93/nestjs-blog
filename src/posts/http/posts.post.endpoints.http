@@ -1,0 +1,22 @@
+POST http://localhost:3000/posts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjksImVtYWlsIjoic2ltb25AZG9lLmNvbSIsImlhdCI6MTc2MDA5Mjc3MywiZXhwIjoxNzYwMDk2MzczLCJhdWQiOiJsb2NhbGhvc3Q6MzAwMCIsImlzcyI6IjVhMWI3ZTNjOWY4NGQyYTZlMTBmMGIzN2M2YTllNDdkMWM4ZjNiMmE1ZDllNmM0ZjBhN2I4ZDNjNWUyZjlhMWIifQ.FGVbTAaVU9VMeQHbFbWY7jkUbMUsmsn6qF9V7A2B48E
+
+{
+  "title": "What's new with NestJS",
+  "postType": "post",
+  "slug": "new-with-nest-js-122",
+  "status": "draft",
+  "content": "post-content",
+  "schema": "{\r\n    \"@context\": \"https:\/\/schema.org\",\r\n    \"@type\": \"Person\"\r\n  }",
+  "featuredImageUrl": "http://localhost.com/images/image1.jpg",
+  "publishOn": "2024-03-16T07:46:32+0000",
+  "tags": [
+    "nestJS",
+    "typescript"
+  ],
+  "metaOptions": {
+    "metaValue": "{\"sidebarEnabled\": true, \"footerActive\": true}"
+  },
+  "tags": [1]
+}

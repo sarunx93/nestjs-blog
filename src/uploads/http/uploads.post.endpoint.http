@@ -1,0 +1,10 @@
+POST http://localhost:3000/uploads/file
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjksImVtYWlsIjoic2ltb25AZG9lLmNvbSIsImlhdCI6MTc2MDU0NzM1NSwiZXhwIjoxNzYwNjMzNzU1LCJhdWQiOiJsb2NhbGhvc3Q6MzAwMCIsImlzcyI6IjVhMWI3ZTNjOWY4NGQyYTZlMTBmMGIzN2M2YTllNDdkMWM4ZjNiMmE1ZDllNmM0ZjBhN2I4ZDNjNWUyZjlhMWIifQ.1PnYtQOfV4AzucOHfNi2as4zPcYeNGmrKBNNZ7qU9WE
+Content-Type: multipart/form-data; boundary=WebKitFormBoundary
+
+--WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="test-image.jpg"
+Content-Type: image/jpeg
+
+< ./test-image.jpg
+--WebKitFormBoundary--

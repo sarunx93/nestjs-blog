@@ -1,0 +1,106 @@
+import {
+  IsArray,
+  IsDate,
+  IsEnum,
+  IsInt,
+  IsISO8601,
+  IsJSON,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Matches,
+  MaxLength,
+  MinLength,
+  ValidateNested,
+} from 'class-validator';
+import { postStatus } from '../enums/postStatus.enum';
+import { postType } from '../enums/postType.enum';
+import { CreatePostMetaOptionsDto } from '../../meta-options/dtos/create-post-meta-options.dto';
+import { Type } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Tag } from 'src/tags/tag.entity';
+
+export class CreatePostDto {
+  @ApiProperty()
+  @IsString()
+  @MinLength(4)
+  @MaxLength(512)
+  @IsNotEmpty()
+  title: string;
+
+  @ApiProperty({
+    enum: postType,
+    description: "Possible values  'post', 'page', 'story', 'series'",
+  })
+  @IsEnum(postType)
+  @IsNotEmpty()
+  postType: postType;
+
+  @ApiProperty({
+    description: "For example 'my-url'",
+  })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(256)
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+    message:
+      'A slug should be all small letters and uses only "-" and without spaces. For example "my-url"',
+  })
+  slug: string;
+
+  @ApiProperty({
+    enum: postStatus,
+    description: "Possible values 'draft', 'scheduled', 'review', 'published'",
+  })
+  @IsEnum(postStatus)
+  @IsNotEmpty()
+  status: postStatus;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  content?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'Serialize your JSON object else a validation error will be thrown',
+    example:
+      '{\r\n    \"@context\": \"https:\/\/schema.org\",\r\n    \"@type\": \"Person\"\r\n  }',
+  })
+  @IsJSON()
+  @IsOptional()
+  schema?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsUrl()
+  @MaxLength(1024)
+  featuredImageUrl?: string;
+
+  @ApiPropertyOptional({
+    description: 'Must be a valid timestamp in ISO8601',
+    example: '2024-03-16T07:46:32+00:00',
+  })
+  @IsDate()
+  @IsOptional()
+  publishOn?: Date;
+
+  @ApiPropertyOptional({
+    description: 'Array of tag ids',
+    example: [1, 2],
+  })
+  @IsOptional()
+  @IsArray()
+  @IsInt({ each: true })
+  tags?: number[]; //array of tag ids
+
+  @ApiPropertyOptional({
+    type: () => CreatePostMetaOptionsDto,
+    description: 'Optional meta options object',
+  })
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => CreatePostMetaOptionsDto)
+  metaOptions?: CreatePostMetaOptionsDto | null;
+}
